@@ -1,0 +1,17 @@
+<header>
+  <a href="index.html" class="brand"><span class="badge">KK</span> KIWIMA KAMPASIS</a>
+  <nav>
+    <a href="index.html">Overview</a>
+    <a href="development.html">Development</a>
+    <a href="edge.html">Our Edge</a>
+    <div class="nav-item">
+      <a href="about.html" class="dropdown-toggle">About Us &#9662;</a>
+      <div class="dropdown">
+        <a href="about.html">Mission &amp; Culture</a>
+        <a href="edge.html">Value Chain &amp; Bankability</a>
+        <a href="legal.html">Legal &amp; Governance</a>
+      </div>
+    </div>
+    <a href="connect.html">Connect</a>
+  </nav>
+</header>
