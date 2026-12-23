@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Home | Kiwima Kampasis</title>
+  <style>
+    :root {
+      --bg: #0b0e12;
+      --surface: #12171e;
+      --surface-2: #171d26;
+      --fg: #eef2f6;
+      --muted: #9aa6b5;
+      --line: #252e3a;
+      --accent: #d9b25f;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(11, 14, 18, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 24px;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      font-size: 0.9rem;
+    }
+
+    .brand-mark {
+      display: inline-grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover,
+    .nav-links a[aria-current="page"] {
+      color: var(--fg);
+    }
+
+    .hero {
+      padding: 88px 0 76px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      margin: 0 0 14px;
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0 0 22px;
+      max-width: 18ch;
+      font-size: clamp(2.25rem, 5.2vw, 4rem);
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      font-weight: 650;
+    }
+
+    .hero-copy {
+      margin: 0 0 32px;
+      max-width: 66ch;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 22px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #0b0e12;
+      font-weight: 650;
+      font-size: 0.95rem;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: transparent;
+      color: var(--accent);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--fg);
+      border-color: var(--line);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .section {
+      padding: 76px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      max-width: 28ch;
+      font-size: clamp(1.55rem, 3.2vw, 2.4rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      font-weight: 650;
+    }
+
+    .section-subhead {
+      margin: 0 0 36px;
+      max-width: 72ch;
+      color: var(--muted);
+      font-size: 1.04rem;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 24px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+    }
+
+    .stat-link {
+      display: inline-block;
+      color: var(--accent);
+      font-size: 1.18rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .stat-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .card h3 {
+      margin: 0;
+      font-size: 1.12rem;
+      line-height: 1.3;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .benchmark {
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .benchmark a {
+      color: var(--fg);
+      text-decoration: underline;
+      text-decoration-color: var(--line);
+      text-underline-offset: 3px;
+    }
+
+    .benchmark a:hover {
+      color: var(--accent);
+      text-decoration-color: var(--accent);
+    }
+
+    .closing {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .closing p {
+      margin: 0 0 24px;
+      max-width: 62ch;
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 44px 0 56px;
+      background: var(--surface-2);
+    }
+
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .disclaimer {
+      margin: 0;
+      max-width: 92ch;
+      font-size: 0.82rem;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+
+    .disclaimer a {
+      color: var(--fg);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">KK</span>
+        <span>KIWIMA KAMPASIS™</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="builds.html">Buildout</a>
+        <a href="edge.html">Our Edge</a>
+        <a href="about.html">About Us</a>
+        <a href="connect.html">Connect</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Kiwima Kampasis • Critical Infrastructure Campuses</p>
+        <h1>Every Major Sector Now Depends on Infrastructure That Wasn’t Designed for Modern Needs.</h1>
+        <p class="hero-copy">Power constrains digital. Agriculture, water, and waste limit clean fuels. And yesterday's single-sector planning is delaying the supply of $106 trillion in global demand over the coming decades.</p>
+        <a class="btn" href="about.html">Meet the Sponsor &amp; Mission</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <p class="eyebrow">Origination Model</p>
+        <h2>Our Campuses Deliver Multi-Asset Infrastructure, Including Power, That the World Needs.</h2>
+        <p class="section-subhead">Pre-formation origination for vertically integrated infrastructure capacity—starting with direct parcel control and colocated supply chains.</p>
+
+        <div class="cards">
+          <article class="card">
+            <div>
+              <p><a class="stat-link" href="https://www.asce.org/publications-and-news/civil-engineering-source/article/2025/04/28/sustained-infrastructure-investment-is-crucial-engineers-and-legislators-say" target="_blank" rel="noopener noreferrer">$3.7 trillion gap · 3.5% GDP</a></p>
+              <h3>Balance-Sheet and Funding Limits</h3>
+              <p>The American Society of Civil Engineers’ 2025 Report Card estimates a $3.7 trillion U.S. infrastructure funding gap (2024–2033) against $9.1 trillion in needs while public investment remains constrained. Direct origination brings private capital to unserved tracts without waiting on public budgets.</p>
+            </div>
+            <p class="benchmark">Benchmark: <a href="https://www.asce.org/publications-and-news/civil-engineering-source/article/2025/04/28/sustained-infrastructure-investment-is-crucial-engineers-and-legislators-say" target="_blank" rel="noopener noreferrer">American Society of Civil Engineers — 2025 Report Card Coverage</a></p>
+          </article>
+
+          <article class="card">
+            <div>
+              <p><a class="stat-link" href="https://energy-solutions.co/supply-chain/grid-equipment/transformer-lead-times-by-type-and-market" target="_blank" rel="noopener noreferrer">3.6%/yr · 61 mo · 128–160+ wks</a></p>
+              <h3>Grid Queues and Transformer Lead Times</h3>
+              <p>Surging electricity demand and interconnection queues stretch U.S. builds to a 61-month median, with large power transformers around 128 weeks and generator step-up units at 160+ weeks. Co-located generation and land control reduce single-load queue exposure.</p>
+            </div>
+            <p class="benchmark">Benchmark: <a href="https://energy-solutions.co/supply-chain/grid-equipment/transformer-lead-times-by-type-and-market" target="_blank" rel="noopener noreferrer">ESI — Transformer Lead Times in 2026</a></p>
+          </article>
+
+          <article class="card">
+            <div>
+              <p><a class="stat-link" href="https://www.eia.gov/electricity/annual/table.php?t=epa_04_04.html" target="_blank" rel="noopener noreferrer">2.67%</a></p>
+              <h3>Utility-Scale Commercial and Industrial Share</h3>
+              <p>Commercial and industrial facilities hold 2.67% (36,750.5 MW) of U.S. utility-scale nameplate capacity out of 1,376,742.0 MW, leaving most projects fragmented across separate landowners and utilities. Direct origination consolidates parcel, utility, and trade intake ahead of entity formation.</p>
+            </div>
+            <p class="benchmark">Benchmark: <a href="https://www.eia.gov/electricity/annual/table.php?t=epa_04_04.html" target="_blank" rel="noopener noreferrer">U.S. Energy Information Administration — Electric Power Annual, Table 4.4</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="container">
+        <h2>See how each campus is engineered for what comes next.</h2>
+        <p>Explore parcel-governed digital, energy and utility, and transportation capacity across our origination model.</p>
+        <a class="btn btn-ghost" href="builds.html">Explore Buildout</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <span>© 2026 Kiwima Kampasis. All rights reserved.</span>
+        <nav class="nav-links" aria-label="Footer">
+          <a href="index.html">Home</a>
+          <a href="builds.html">Buildout</a>
+          <a href="edge.html">Our Edge</a>
+          <a href="about.html">About Us</a>
+          <a href="connect.html">Connect</a>
+          <a href="legal.html">Legal &amp; Governance</a>
+        </nav>
+      </div>
+      <p class="disclaimer">Informational Purpose Only: Content on kkampasis.com describes commercial infrastructure development capabilities and does not constitute an offer to sell or a solicitation of an offer to buy any security under the U.S. Securities Act of 1933. Third-party institutional citations represent independent industry benchmarks and do not imply endorsement. See our <a href="legal.html">Legal, Privacy &amp; Web Governance Policy</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>
