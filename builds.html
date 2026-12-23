@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Buildout | Kiwima Kampasis</title>
+  <style>
+    :root {
+      --brand-forest: #0f4c2c;
+      --brand-forest-deep: #09351e;
+      --brand-emerald: #136f4b;
+      --mint: #b7d8c6;
+      --surface-sage: #e4ede7;
+      --surface-paper: #f5f9f6;
+      --surface-white: #ffffff;
+      --ink-primary: #101b14;
+      --ink-muted: #4b5d52;
+      --border-subtle: #c8d6cd;
+      --radius: 6px;
+      --shadow: 0 12px 30px rgba(9, 53, 30, 0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--surface-sage);
+      color: var(--ink-primary);
+      font: 400 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .header-inner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 16px 24px; max-width: 1120px; margin: 0 auto;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: 0.06em; font-size: 0.9rem; }
+    .brand-mark {
+      display: inline-grid; place-items: center; width: 30px; height: 30px;
+      background: var(--ink-primary); color: var(--surface-white); border-radius: 4px; font-size: 0.78rem;
+    }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 18px; font-size: 0.92rem; color: var(--ink-muted); }
+    .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--ink-primary); font-weight: 600; }
+
+    .hero {
+      background:
+        radial-gradient(820px 380px at 88% 18%, rgba(19, 111, 75, 0.34), transparent 65%),
+        linear-gradient(160deg, var(--brand-forest) 0%, var(--brand-forest-deep) 100%);
+      color: var(--surface-white);
+      padding: 76px 0 68px;
+    }
+    .eyebrow {
+      margin: 0 0 12px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--mint);
+    }
+    h1 { margin: 0 0 16px; max-width: 18ch; font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.08; letter-spacing: -0.02em; }
+    .hero-subhead { margin: 0 0 28px; max-width: 66ch; font-size: 1.06rem; color: #dcebe2; }
+
+    .btn {
+      display: inline-block; padding: 13px 22px; background: var(--brand-emerald);
+      color: var(--surface-white); font-weight: 600; border-radius: var(--radius);
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .btn:hover { background: var(--brand-forest-deep); transform: translateY(-1px); }
+
+    .section { padding: 68px 0; border-bottom: 1px solid var(--border-subtle); }
+    .section-eyebrow {
+      margin: 0 0 8px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--brand-emerald);
+    }
+    h2 { margin: 0 0 12px; font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.15; letter-spacing: -0.015em; }
+    .section-subhead { margin: 0 0 28px; max-width: 72ch; color: var(--ink-muted); }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+    .card {
+      background: var(--surface-white); border: 1px solid var(--border-subtle);
+      border-radius: var(--radius); padding: 24px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .card:hover { border-color: var(--brand-emerald); box-shadow: var(--shadow); }
+    .card h3 { margin: 0 0 10px; font-size: 1.12rem; }
+    .card p, .card ul { margin: 0; color: var(--ink-muted); }
+    .card ul { padding-left: 18px; }
+    .card li + li { margin-top: 8px; }
+
+    .chart-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin: 0 0 18px;
+    }
+    .chart-title {
+      margin: 0 0 4px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+    .chart-sub {
+      margin: 0 0 14px;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+    .chart-caption {
+      margin: 10px 0 0;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .table-wrap {
+      overflow-x: auto; background: var(--surface-white);
+      border: 1px solid var(--border-subtle); border-radius: var(--radius);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+    th, td { padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--border-subtle); vertical-align: top; }
+    th { background: var(--surface-paper); font-weight: 700; color: var(--ink-primary); white-space: nowrap; }
+    tr:last-child td { border-bottom: 0; }
+
+    .callout {
+      margin-top: 20px; padding: 15px 18px; border-radius: var(--radius);
+      background: var(--surface-paper); border-left: 3px solid var(--brand-emerald);
+      color: var(--ink-muted); font-size: 0.92rem;
+    }
+
+    .handoff { padding: 64px 0; }
+    .handoff p { color: var(--ink-muted); max-width: 62ch; }
+    .handoff a.inline-link { color: var(--ink-primary); text-decoration: underline; text-underline-offset: 3px; }
+
+    footer {
+      background: var(--surface-white); border-top: 1px solid var(--border-subtle);
+      padding: 36px 0 48px; color: var(--ink-muted); font-size: 0.88rem;
+    }
+    .footer-nav { display: flex; flex-wrap: wrap; gap: 16px; margin: 12px 0 16px; }
+    .footer-nav a, footer a { text-decoration: underline; text-underline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">KK</span>
+        <span>KIWIMA KAMPASIS™</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Home</a>
+        <a href="builds.html" aria-current="page">Buildout</a>
+        <a href="edge.html">Our Edge</a>
+        <a href="about.html">About Us</a>
+        <a href="connect.html">Connect</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Kiwima Kampasis • Buildout Architecture &amp; Site Origination</p>
+        <h1>Physical Interfaces Dictate the Stack.</h1>
+        <p class="hero-subhead">Substation reach, water rights, rail spurs, marine terminals, VTOL pads, and heavy-haul corridors define what each tract can support. Stewardship remains ring-fenced inside project SPVs while specialized execution routes to Tier-1 partners.</p>
+        <a class="btn" href="connect.html">Submit a Parcel or Scope</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <p class="section-eyebrow">Campus Functions</p>
+        <h2>Engineered to Verified Site Limits—Never Forced Templates</h2>
+        <p class="section-subhead">Early origination matches functional layers to real parcel constraints instead of squeezing a campus into a single-load interconnection queue.</p>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Compute &amp; Optical Layers</h3>
+            <p>Modular compute halls, dark-fiber handoffs, wide-bandgap fabrication readiness, and continuous cyber/OT telemetry.</p>
+          </article>
+          <article class="card">
+            <h3>Power, Thermal &amp; Water</h3>
+            <p>Grid-parallel microgrids, electrical equipment manufacturing, fuel synthesis and pyrolysis, closed-loop water reuse, and isolated fuel or isotope zones.</p>
+          </article>
+          <article class="card">
+            <h3>Freight &amp; Access Corridors</h3>
+            <p>Port and terminal interfaces, rail spurs, VTOL staging aprons, and arterial highway connections.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="target-pipeline">
+      <div class="container">
+        <p class="section-eyebrow">Target Pipeline (Developments / Projects)</p>
+        <h2>Screening Envelopes — Benchmarked on Net IT Load</h2>
+        <p class="section-subhead">Here, <strong>Target Pipeline</strong> denotes <em>Developments / Projects</em> under screening—not active exclusivities, closed acquisitions, or binding capacity. Every illustrative envelope is measured on <strong>net IT load</strong> at the Meet-Me Room (MMR) demarcation after microgrid, LDES, and ZLD parasitic draws.</p>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Islandable Industrial Tracts</h3>
+            <p>Brownfield and industrial parcels with principally permitted by-right zoning, clean title paths, and bankruptcy-remote SPV isolation.</p>
+          </article>
+          <article class="card">
+            <h3>Multi-Modal Handoff Sites</h3>
+            <p>Corridors with rail, port, VTOL, or heavy-haul access that physically separate inbound logistics from compute boundaries.</p>
+          </article>
+          <article class="card">
+            <h3>Circular Utility Nodes</h3>
+            <p>Locations capable of co-locating generation, LDES, zero-liquid-discharge (ZLD) cooling, and synthesis loops outside grid queues.</p>
+          </article>
+        </div>
+        <div class="callout">
+          <strong>Boundary Note:</strong> Public pages withhold specific parcel identities, APNs, counterparties, and transaction terms. Any targeted or proposed net IT load envelope remains subject to diligence, permitting, utility verification, and closing.
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="verified-comparison">
+      <div class="container">
+        <p class="section-eyebrow">Structural Comparison</p>
+        <h2>Comparing Standards Without Unverified Counts</h2>
+        <p class="section-subhead">Because public developer materials rarely publish uniform, auditable EPC self-performance ratios, this section contrasts structural operating standards rather than unverified peer tallies.</p>
+
+        <figure class="chart-card" aria-label="Verified campus stack and boundary diagram">
+          <p class="chart-title">Page-Representative Architecture: Boundaries Before Headlines</p>
+          <p class="chart-sub">Maps only the operating layers defined on this page—no external peer-count assumptions.</p>
+          <svg viewBox="0 0 760 190" width="100%" height="auto" role="img" aria-label="Diagram showing verified parcel limits feeding utility and compute layers across an MMR demarcation inside a ring-fenced SPV">
+            <rect x="4" y="8" width="752" height="174" rx="6" fill="#f5f9f6" stroke="#c8d6cd" />
+            <rect x="20" y="24" width="220" height="142" rx="5" fill="#0f4c2c" />
+            <text x="34" y="52" fill="#b7d8c6" font-size="11" font-weight="700" letter-spacing="1">STAGE 1 • PARCEL LIMITS</text>
+            <text x="34" y="78" fill="#ffffff" font-size="14" font-weight="700">Zoning, Title &amp; Access</text>
+            <text x="34" y="102" fill="#dcebe2" font-size="12">Rail, port, VTOL, heavy-haul</text>
+            <text x="34" y="124" fill="#dcebe2" font-size="12">and water/utility constraints</text>
+
+            <rect x="264" y="24" width="232" height="142" rx="5" fill="#ffffff" stroke="#136f4b" />
+            <text x="278" y="52" fill="#136f4b" font-size="11" font-weight="700" letter-spacing="1">STAGE 2 • STACK &amp; MMR</text>
+            <text x="278" y="78" fill="#101b14" font-size="14" font-weight="700">Net IT Load Demarcation</text>
+            <text x="278" y="102" fill="#4b5d52" font-size="12">Digital, energy/ZLD utilities,</text>
+            <text x="278" y="124" fill="#4b5d52" font-size="12">and transport interfaces</text>
+
+            <rect x="520" y="24" width="220" height="142" rx="5" fill="#e4ede7" stroke="#0f4c2c" />
+            <text x="534" y="52" fill="#0f4c2c" font-size="11" font-weight="700" letter-spacing="1">STAGE 3 • GOVERNANCE</text>
+            <text x="534" y="78" fill="#101b14" font-size="14" font-weight="700">SPV &amp; Tier-1 Execution</text>
+            <text x="534" y="102" fill="#4b5d52" font-size="12">Ring-fenced collateral lines;</text>
+            <text x="534" y="124" fill="#4b5d52" font-size="12">contracted EPC delivery</text>
+          </svg>
+          <p class="chart-caption">Illustrative architecture diagram; does not represent a named parcel, active LOI, or audited peer benchmark.</p>
+        </figure>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Comparison Axis</th>
+                <th>Conventional Market Framing</th>
+                <th>Kiwima Kampasis Standard</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Capacity Basis</strong></td>
+                <td>Frequently blends gross interconnect, substation ratings, or aspirational totals.</td>
+                <td>Anchored to net IT load at MMR demarcation after parasitic draws.</td>
+              </tr>
+              <tr>
+                <td><strong>Site Claims</strong></td>
+                <td>Often promotes named tracts or early concepts prior to definitive control.</td>
+                <td>Strict non-disclosure hygiene; public copy stays on screening criteria and envelopes.</td>
+              </tr>
+              <tr>
+                <td><strong>Delivery &amp; Risk</strong></td>
+                <td>Execution splits vary widely and lack uniform public verification.</td>
+                <td>Principal-led origination, SPV isolation, and scoped Tier-1 delivery.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <p class="section-eyebrow">Origination Mechanics</p>
+        <h2>Direct Principal Intake. Colocated Execution.</h2>
+        <p class="section-subhead">We lock parcel feasibility before single-load queues dictate the critical path, setting entity boundaries at acquisition.</p>
+        <div class="grid-2">
+          <article class="card">
+            <h3>What Counterparties Bring</h3>
+            <ul>
+              <li><strong>Tracts &amp; Interfaces:</strong> Brownfields, industrial sites, rail/port links, VTOL pads, and heavy-haul roads.</li>
+              <li><strong>Technical Scopes:</strong> EPC, generation, water, and systems trades sized to verified site limits.</li>
+              <li><strong>Schedule Reality:</strong> Early surfacing of interconnection, zoning, and permitting gates.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>How We Operate</h3>
+            <ul>
+              <li><strong>Direct Accountability:</strong> Single principal contact from initial screen through handoff.</li>
+              <li><strong>Attribution &amp; Scope Ownership:</strong> Explicit engineering, utility, and trade boundaries so each specialist partner retains full credit for their work.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="handoff">
+      <div class="container">
+        <h2>Examine the Advantage &amp; Sponsorship</h2>
+        <p>Compare the structural thesis on <a class="inline-link" href="edge.html">Our Edge</a> or review sponsor accountability on <a class="inline-link" href="about.html">About Us</a>.</p>
+        <a class="btn" href="edge.html">Explore Our Edge</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Kiwima Kampasis. All rights reserved.</p>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="builds.html">Buildout</a>
+        <a href="edge.html">Our Edge</a>
+        <a href="about.html">About Us</a>
+        <a href="connect.html">Connect</a>
+        <a href="legal.html">Legal &amp; Governance</a>
+      </nav>
+      <p><small>Informational Purpose Only: Content on kkampasis.com describes commercial infrastructure development capabilities and does not constitute an offer to sell or a solicitation of an offer to buy any security under the U.S. Securities Act of 1933. Third-party institutional citations represent independent industry benchmarks and do not imply endorsement. See our <a href="legal.html">Legal, Privacy &amp; Web Governance Policy</a>.</small></p>
+    </div>
+  </footer>
+</body>
+</html>
