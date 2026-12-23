@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Connect | Kiwima Kampasis</title>
+  <link rel="stylesheet" href="/style.css?v=20261223" />
+  <script src="/menu.js?v=20261223" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">KK</span>
+        <span>KIWIMA KAMPASIS™</span>
+      </a>
+
+      <div class="menu-wrap">
+        <button class="menu-btn" type="button" aria-haspopup="true" aria-expanded="false">
+          Menu ▾
+        </button>
+        <nav class="menu-panel" aria-label="Site Navigation">
+          <a href="index.html">Home</a>
+          <a href="builds.html">Buildout</a>
+          <a href="edge.html">Our Edge</a>
+          <a href="about.html">About Us</a>
+          <a href="connect.html" aria-current="page">Connect</a>
+          <a href="legal.html">Legal &amp; Governance</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow">Kiwima Kampasis • Direct Intake</p>
+        <h1>Submit a Parcel, Trade Scope, or Operating Record</h1>
+        <p class="hero-subhead">Direct principal intake for landowners, municipal and port authorities, EPC and utility crews, and lenders across acquisition, build, COD, and post-COD operations.</p>
+        <a class="btn" href="#intake-form">Open Intake Form</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <p class="section-eyebrow">Counterparty Routing</p>
+        <h2>Who This Channel Is For</h2>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Landowners &amp; Authorities</h3>
+            <p>Industrial, brownfield, rail-served, port-adjacent, and utility-bordering tracts with clear title history and zoning records.</p>
+          </article>
+          <article class="card">
+            <h3>Trades, EPC &amp; Systems</h3>
+            <p>Named quotes, lead-time sheets, and utility or water tie-in specs tied to real parcel limits—not generic bundles.</p>
+          </article>
+          <article class="card">
+            <h3>Lenders &amp; Post-COD Ops</h3>
+            <p>Collateral boundaries, easement terms, reserve structures, and long-run uptime records under single-owner control.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="intake-form" class="section">
+      <div class="container">
+        <p class="section-eyebrow">Intake</p>
+        <h2>Send Parcel or Operating Details</h2>
+        <p class="section-subhead">Keep submissions factual and tied to verifiable records. Review <a class="inline-link" href="edge.html">Our Edge</a> for screening rules and <a class="inline-link" href="legal.html">Legal &amp; Governance</a> before sending sensitive documents.</p>
+
+        <form id="kk-intake-form" class="card intake-form" novalidate>
+          <div class="grid-2">
+            <label>
+              <span>Name &amp; Organization</span>
+              <input type="text" id="name_org" name="name_org" required placeholder="Name, title, entity" />
+            </label>
+            <label>
+              <span>Return Email</span>
+              <input type="email" id="email" name="email" required placeholder="name@organization.com" />
+            </label>
+            <label>
+              <span>Phone (Optional)</span>
+              <input type="tel" id="phone" name="phone" placeholder="(440) 555-0199" />
+            </label>
+            <label>
+              <span>Counterparty Role</span>
+              <select id="role" name="role">
+                <option value="Landowner / Broker">Landowner / Broker</option>
+                <option value="Municipal / Port Authority">Municipal / Port Authority</option>
+                <option value="EPC / Trades / Systems">EPC / Trades / Systems</option>
+                <option value="Lender / Credit / Advisor">Lender / Credit / Advisor</option>
+                <option value="Tenant / Offtake">Tenant / Offtake</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+            <label>
+              <span>Parcel / Site Location</span>
+              <input type="text" id="location" name="location" placeholder="City, County, State or APN" />
+            </label>
+            <label>
+              <span>Acreage / Capacity / Stage</span>
+              <input type="text" id="capacity_stage" name="capacity_stage" placeholder="e.g., 28 ac, 100 MW, LOI / pre-closing" />
+            </label>
+          </div>
+
+          <label style="display: block; margin-top: 16px;">
+            <span>Comments, Scope &amp; Verifiable Records</span>
+            <textarea id="comments" name="comments" rows="6" required placeholder="Summarize zoning, utility/water/rail/port access, lead times, collateral terms, or questions."></textarea>
+          </label>
+
+          <div class="form-actions" style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 20px;">
+            <button class="btn" type="submit">Open Email to Send</button>
+            <button class="btn btn-ghost" type="button" id="copy-intake-btn">Copy Formatted Brief</button>
+          </div>
+
+          <p id="intake-status" class="benchmark" role="status" aria-live="polite" style="margin-top: 12px;"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="handoff">
+      <div class="container">
+        <h2>Direct Principal Routing</h2>
+        <p>If your mail client does not launch automatically, send directly to <a class="inline-link" href="mailto:jordan@kkampasis.com">jordan@kkampasis.com</a>.</p>
+        <a class="btn btn-ghost" href="edge.html">Review Our Edge</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Kiwima Kampasis. All rights reserved.</p>
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="index.html">Home</a>
+        <a href="builds.html">Buildout</a>
+        <a href="edge.html">Our Edge</a>
+        <a href="about.html">About Us</a>
+        <a href="connect.html">Connect</a>
+        <a href="legal.html">Legal &amp; Governance</a>
+      </nav>
+      <p class="disclaimer">Informational Purpose Only: Content on kkampasis.com describes commercial infrastructure development capabilities and does not constitute an offer to sell or a solicitation of an offer to buy any security under the U.S. Securities Act of 1933. Third-party institutional citations represent independent industry benchmarks and do not imply endorsement. See our <a href="legal.html">Legal, Privacy &amp; Web Governance Policy</a>.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const form = document.getElementById('kk-intake-form');
+      const copyBtn = document.getElementById('copy-intake-btn');
+      const statusEl = document.getElementById('intake-status');
+      const recipient = 'jordan@kkampasis.com';
+
+      function buildPayload() {
+        const nameOrg = document.getElementById('name_org').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const phone = document.getElementById('phone').value.trim() || 'Not provided';
+        const role = document.getElementById('role').value.trim();
+        const location = document.getElementById('location').value.trim() || 'Not provided';
+        const capacityStage = document.getElementById('capacity_stage').value.trim() || 'Not provided';
+        const comments = document.getElementById('comments').value.trim();
+
+        const subject = `Kiwima Kampasis Intake — ${role}${location !== 'Not provided' ? ' (' + location + ')' : ''}`;
+        const body = [
+          'KIWIMA KAMPASIS — DIRECT INTAKE SUBMISSION',
+          '----------------------------------------',
+          `Name & Organization: ${nameOrg}`,
+          `Return Email: ${email}`,
+          `Phone: ${phone}`,
+          `Counterparty Role: ${role}`,
+          `Parcel / Site Location: ${location}`,
+          `Acreage / Capacity / Stage: ${capacityStage}`,
+          '',
+          'Comments, Scope & Verifiable Records:',
+          comments
+        ].join('\n');
+
+        return { nameOrg, email, comments, subject, body };
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        const payload = buildPayload();
+
+        if (!payload.nameOrg || !payload.email || !payload.comments) {
+          statusEl.textContent = 'Complete Name & Organization, Return Email, and Comments before opening your email client.';
+          return;
+        }
+
+        const mailtoUrl =
+          `mailto:${encodeURIComponent(recipient)}` +
+          `?subject=${encodeURIComponent(payload.subject)}` +
+          `&body=${encodeURIComponent(payload.body)}`;
+
+        statusEl.textContent = `Opening your email client addressed to ${recipient}...`;
+        window.location.href = mailtoUrl;
+      });
+
+      copyBtn.addEventListener('click', function () {
+        const payload = buildPayload();
+        const fullText = `To: ${recipient}\nSubject: ${payload.subject}\n\n${payload.body}`;
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(fullText).then(function () {
+            statusEl.textContent = `Copied formatted intake brief for ${recipient}.`;
+          }).catch(function () {
+            statusEl.textContent = `Copy failed—send directly to ${recipient}.`;
+          });
+        } else {
+          statusEl.textContent = `Clipboard unavailable—send directly to ${recipient}.`;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
